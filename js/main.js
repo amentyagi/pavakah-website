@@ -17,6 +17,36 @@
     window.addEventListener("scroll", onScroll, { passive: true });
   }
 
+  /* ---------- Scroll reveal ---------- */
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if ("IntersectionObserver" in window && !reduceMotion) {
+    var revealSelectors = [
+      ".hero .eyebrow", ".hero-title", ".hero-lead", ".hero-actions", ".hero-points li",
+      "main .section .eyebrow", "main .section .display", "main .section .lead",
+      ".intro-row > .btn", ".cta-content .btn-row",
+      ".layers", ".feature", ".beyond-points li", ".beyond-figure",
+      ".app-card", ".baem-model", ".baem-side > .panel",
+      ".footer-inner"
+    ];
+    var revealEls = Array.prototype.slice.call(document.querySelectorAll(revealSelectors.join(",")));
+    revealEls.forEach(function (el) { el.classList.add("reveal"); });
+
+    var revealIO = new IntersectionObserver(function (entries) {
+      // stagger items that enter together (e.g. eyebrow → headline → text)
+      var batch = entries.filter(function (e) { return e.isIntersecting; })
+        .sort(function (a, b) {
+          return (a.target.compareDocumentPosition(b.target) & Node.DOCUMENT_POSITION_FOLLOWING) ? -1 : 1;
+        });
+      batch.forEach(function (entry, i) {
+        entry.target.style.setProperty("--rd", Math.min(i, 6) * 90 + "ms");
+        entry.target.classList.add("is-in");
+        revealIO.unobserve(entry.target);
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+
+    revealEls.forEach(function (el) { revealIO.observe(el); });
+  }
+
   /* ---------- Mobile menu ---------- */
   var toggle = document.querySelector(".menu-toggle");
   var nav = document.getElementById("site-nav");

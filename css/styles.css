@@ -156,18 +156,91 @@ button { font: inherit; color: inherit; }
   line-height: normal;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color .2s ease, color .2s ease, border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  transition: color .35s ease, border-color .35s ease, transform .35s cubic-bezier(.22, 1, .36, 1), box-shadow .35s ease, background-color .35s ease;
 }
-.btn img { width: 20px; height: 20px; flex: none; transition: transform .2s ease; }
-.btn:hover img { transform: translateX(3px); }
+.btn img { width: 20px; height: 20px; flex: none; transition: filter .35s ease; }
+
+/* hover layer: sits between the button background and its label */
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  transition: transform .5s cubic-bezier(.22, 1, .36, 1), opacity .35s ease;
+}
+/* glint for solid buttons */
+.btn::after {
+  content: "";
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  left: 0;
+  width: 45%;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(105deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, .38) 50%, rgba(255, 255, 255, 0) 100%);
+  transform: translateX(-160%) skewX(-18deg);
+  opacity: 0;
+}
 
 .btn-primary { background: var(--c-purple); color: var(--c-white); }
-.btn-primary:hover { background: var(--c-purple-hover); }
+/* primary: deeper purple swells out from the centre */
+.btn-primary::before {
+  background: radial-gradient(circle at 50% 50%, #4f22f0 0%, #3d14d8 100%);
+  transform: scale(0);
+  opacity: 0;
+  border-radius: 999px;
+}
 
 .btn-outline { background: transparent; border-color: var(--c-ink); color: var(--c-ink); }
-.btn-outline:hover { background: rgba(44, 38, 38, 0.06); }
+/* outline: ink fills in from the left, label turns white */
+.btn-outline::before {
+  background: var(--c-ink);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+.btn-outline::after { display: none; }
 .btn-frost { background: rgba(255, 255, 255, 0.8); }
-.btn-frost:hover { background: #fff; }
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(0) scale(.98); transition-duration: .1s; }
+
+  .btn:hover::after { animation: btnGlint .9s cubic-bezier(.22, 1, .36, 1) forwards; }
+  .btn:hover img { animation: btnArrow .6s cubic-bezier(.22, 1, .36, 1); }
+
+  .btn-primary:hover { box-shadow: 0 14px 30px -10px rgba(100, 56, 255, .65); }
+  .btn-primary:hover::before { transform: scale(1.15); opacity: 1; }
+
+  .btn-outline:hover { color: #fff; box-shadow: 0 14px 30px -14px rgba(44, 38, 38, .55); }
+  .btn-outline:hover::before { transform: scaleX(1); }
+  .btn-outline:hover img { filter: brightness(0) invert(1); }
+
+  .btn-dark:hover { box-shadow: 0 12px 28px -12px rgba(0, 0, 0, .6); }
+}
+.btn:focus-visible { transform: translateY(-2px); }
+.btn-outline:focus-visible { color: #fff; }
+.btn-outline:focus-visible::before { transform: scaleX(1); }
+.btn-outline:focus-visible img { filter: brightness(0) invert(1); }
+.btn-primary:focus-visible::before { transform: scale(1.15); opacity: 1; }
+
+@keyframes btnGlint {
+  0%   { transform: translateX(-160%) skewX(-18deg); opacity: 1; }
+  100% { transform: translateX(330%) skewX(-18deg); opacity: 1; }
+}
+/* arrow shoots out to the right and slides back in from the left */
+@keyframes btnArrow {
+  0%   { transform: translateX(0); opacity: 1; }
+  45%  { transform: translateX(14px); opacity: 0; }
+  46%  { transform: translateX(-14px); opacity: 0; }
+  100% { transform: translateX(0); opacity: 1; }
+}
 
 .btn-tall { padding: 24px; }
 
@@ -181,7 +254,6 @@ button { font: inherit; color: inherit; }
   -webkit-filter: drop-shadow(4px 4px 50px rgba(255, 255, 255, 0.7));
   filter: drop-shadow(4px 4px 50px rgba(255, 255, 255, 0.7));
 }
-.btn-dark:hover { background-color: #000; background-image: radial-gradient(94.5px 23.5px at 156px 0, #5a5252 1.26%, #3a3538 50.6%, #211f22 75.3%, #131316 100%); }
 
 .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
 
@@ -766,8 +838,26 @@ button { font: inherit; color: inherit; }
   line-height: 1.4;
   color: var(--c-ink);
 }
-.app-card-link img { width: 32px; height: 32px; transition: transform .2s ease; }
-.app-card-link:hover img { transform: translateX(4px); }
+.app-card-link img { width: 32px; height: 32px; }
+.app-card-link span { position: relative; }
+.app-card-link span::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 1.5px;
+  background: var(--c-purple);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform .45s cubic-bezier(.22, 1, .36, 1);
+}
+.app-card-link { transition: color .3s ease; }
+@media (hover: hover) and (pointer: fine) {
+  .app-card:hover .app-card-link { color: var(--c-purple); }
+  .app-card:hover .app-card-link span::after { transform: scaleX(1); transform-origin: left; }
+  .app-card:hover .app-card-link img { animation: btnArrow .6s cubic-bezier(.22, 1, .36, 1); }
+  .app-card { transition: transform .45s cubic-bezier(.22, 1, .36, 1); }
+  .app-card:hover { transform: translateY(-4px); }
+}
 
 @media (max-width: 520px) {
   .app-card { flex-basis: 82%; }
@@ -1101,4 +1191,22 @@ button { font: inherit; color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   .bd-fx { display: none; }
   .bd-air { transform: none; opacity: 1; }
+}
+
+/* ==========================================================================
+   Scroll reveal — subtle fade + slide-up as content enters the viewport.
+   Uses the `translate` property so it never fights hover transforms.
+   Only active when JS runs and the user hasn't asked for reduced motion.
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  .js .reveal {
+    opacity: 0;
+    translate: 0 18px;
+    transition:
+      opacity .9s cubic-bezier(.22, 1, .36, 1) var(--rd, 0ms),
+      translate .9s cubic-bezier(.22, 1, .36, 1) var(--rd, 0ms);
+  }
+  .js .reveal.is-in { opacity: 1; translate: 0 0; }
+  /* buttons keep their own hover timing once revealed */
+  .js .btn.reveal.is-in { transition: color .35s ease, border-color .35s ease, transform .35s cubic-bezier(.22, 1, .36, 1), box-shadow .35s ease, background-color .35s ease, opacity .9s cubic-bezier(.22, 1, .36, 1) var(--rd, 0ms), translate .9s cubic-bezier(.22, 1, .36, 1) var(--rd, 0ms); }
 }
