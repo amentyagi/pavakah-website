@@ -168,7 +168,7 @@ button { font: inherit; color: inherit; }
 .btn::before {
   content: "";
   position: absolute;
-  inset: 0;
+  top: 0; right: 0; bottom: 0; left: 0;
   z-index: -1;
   border-radius: inherit;
   pointer-events: none;
@@ -435,7 +435,7 @@ button { font: inherit; color: inherit; }
 .hero-media::before {
   content: "";
   position: absolute;
-  inset: 0 0 auto 0;
+  top: 0; right: 0; left: 0;
   height: 1000px;
   background: linear-gradient(52.45deg, #fff 39.92%, rgba(255, 255, 255, 0) 80.08%);
   z-index: 1;
@@ -759,7 +759,7 @@ button { font: inherit; color: inherit; }
   -webkit-mask-size: 227.876px 229.714px;
   mask-size: 227.876px 229.714px;
 }
-.bd-photo--b img { inset: 0; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+.bd-photo--b img { top: 0; right: 0; bottom: 0; left: 0; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
 
 @media (max-width: 1199px) {
   .beyond-inner { flex-direction: column; align-items: stretch; }
@@ -1053,7 +1053,7 @@ button { font: inherit; color: inherit; }
 .cta-wrap::before {
   content: "";
   position: absolute;
-  inset: 0;
+  top: 0; right: 0; bottom: 0; left: 0;
   z-index: 1;
   background: linear-gradient(241.87deg, rgba(255, 255, 255, 0) 19.23%, #fff 65.27%);
 }
@@ -1073,7 +1073,7 @@ button { font: inherit; color: inherit; }
   .cta-media::before {
     content: "";
     position: absolute;
-    inset: 0;
+    top: 0; right: 0; bottom: 0; left: 0;
     z-index: 1;
     background: linear-gradient(180deg, #fff 0%, rgba(255, 255, 255, 0) 40%);
   }
@@ -1177,7 +1177,7 @@ button { font: inherit; color: inherit; }
 /* cool air: the three HVAC arrows drift downward one after another */
 .bd-air {
   position: absolute;
-  inset: 0;
+  top: 0; right: 0; bottom: 0; left: 0;
   pointer-events: none;
   animation: fxAir 1.5s ease-in-out infinite;
   animation-delay: var(--d, 0s);
@@ -1218,12 +1218,19 @@ button { font: inherit; color: inherit; }
    ========================================================================== */
 .layer-slice {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
   pointer-events: none;
   -webkit-clip-path: var(--clip);
   clip-path: var(--clip);
 }
-.layer-slice picture { display: block; }
+.layer-slice picture { display: block; width: 100%; }
+.layer-slice img { display: block; width: 100%; max-width: 100%; height: auto; }
+.layers-media { overflow: visible; }
+.layers-media > picture { display: block; }
 .layer-slice--1 { z-index: 5; --clip: polygon(0% 0%, 100% 0%, 100% 11.36%, 35.42% 41.11%, 0% 26.77%); }
 .layer-slice--2 { z-index: 4; --clip: polygon(0% 26.77%, 35.42% 41.11%, 100% 11.36%, 100% 22.13%, 36.8% 54.56%, 0% 38.3%); }
 .layer-slice--3 { z-index: 3; --clip: polygon(0% 38.3%, 36.8% 54.56%, 100% 22.13%, 100% 33.38%, 35.96% 65.97%, 0% 48.79%); }
