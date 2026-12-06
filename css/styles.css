@@ -458,6 +458,7 @@ button { font: inherit; color: inherit; }
 .hero-lead { margin-top: 28px; color: var(--c-body); }
 .hero-actions { margin-top: 54px; }
 
+.hero-points-wrap { position: relative; z-index: 2; }
 .hero-points {
   display: flex;
   flex-wrap: wrap;
@@ -494,6 +495,11 @@ button { font: inherit; color: inherit; }
   .hero-media img { height: 100%; width: 100%; object-position: 70% 50%; }
   .hero-media::before { height: 100%; background: linear-gradient(180deg, #fff 0%, rgba(255, 255, 255, 0) 35%); }
   .hero-media::after { top: auto; bottom: 0; height: 40%; }
+  .hero-media img {
+    -webkit-mask-image: linear-gradient(to bottom, #000 70%, rgba(0, 0, 0, 0) 97%);
+    mask-image: linear-gradient(to bottom, #000 70%, rgba(0, 0, 0, 0) 97%);
+  }
+  .hero-points-wrap { order: 3; margin-top: -20px; }
   .hero-points { gap: 20px; display: grid; grid-template-columns: 1fr 1fr; }
   .hero-points li { font-size: 16px; }
   .hero-actions, .hero-points { margin-top: 36px; }
