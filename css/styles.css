@@ -753,8 +753,8 @@ button { font: inherit; color: inherit; }
   width: 606px;
   height: 356px;
   overflow: hidden;
-  -webkit-mask-image: url("../assets/diagram-beyond/mask22.svg");
-  mask-image: url("../assets/diagram-beyond/mask22.svg");
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg preserveAspectRatio='none' overflow='visible' style='display: block;' width='457.59' height='300.465' viewBox='0 0 457.59 300.465' fill='none' xmlns='http://www.w3.org/2000/svg'%3E %3Cpath id='Vector 2' d='M49.6181 135.99L0 43.6456L82.0284 0L93.7232 43.6456H271.981V105.668H457.59V300.465H67.9952V254.982L49.6181 135.99Z' fill='%23D9D9D9'/%3E %3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg preserveAspectRatio='none' overflow='visible' style='display: block;' width='457.59' height='300.465' viewBox='0 0 457.59 300.465' fill='none' xmlns='http://www.w3.org/2000/svg'%3E %3Cpath id='Vector 2' d='M49.6181 135.99L0 43.6456L82.0284 0L93.7232 43.6456H271.981V105.668H457.59V300.465H67.9952V254.982L49.6181 135.99Z' fill='%23D9D9D9'/%3E %3C/svg%3E");
   -webkit-mask-position: 176.41px 6.288px;
   mask-position: 176.41px 6.288px;
   -webkit-mask-size: 457.589px 300.465px;
@@ -766,8 +766,8 @@ button { font: inherit; color: inherit; }
   top: 36.69px;
   width: 632.034px;
   height: 356.134px;
-  -webkit-mask-image: url("../assets/diagram-beyond/mask24.svg");
-  mask-image: url("../assets/diagram-beyond/mask24.svg");
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg preserveAspectRatio='none' overflow='visible' style='display: block;' width='227.876' height='229.714' viewBox='0 0 227.876 229.714' fill='none' xmlns='http://www.w3.org/2000/svg'%3E %3Cpath id='Vector 3' d='M8.26969 0V156.665L0 176.879L116.471 229.714L227.876 165.394L218.228 0H8.26969Z' fill='%23D9D9D9'/%3E %3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg preserveAspectRatio='none' overflow='visible' style='display: block;' width='227.876' height='229.714' viewBox='0 0 227.876 229.714' fill='none' xmlns='http://www.w3.org/2000/svg'%3E %3Cpath id='Vector 3' d='M8.26969 0V156.665L0 176.879L116.471 229.714L227.876 165.394L218.228 0H8.26969Z' fill='%23D9D9D9'/%3E %3C/svg%3E");
   -webkit-mask-position: 14.702px 92.804px;
   mask-position: 14.702px 92.804px;
   -webkit-mask-size: 227.876px 229.714px;
