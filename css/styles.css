@@ -38,6 +38,7 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-behavior: smooth;
+  scroll-padding-top: 96px; /* keep anchored sections clear of the sticky header */
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -210,12 +211,30 @@ button { font: inherit; color: inherit; }
    Header
    ========================================================================== */
 .site-header {
-  position: absolute;
-  top: 24px;
+  position: fixed;
+  top: 0;
   left: 0;
   right: 0;
   z-index: 50;
+  padding-block: 24px;
+  background-color: rgba(255, 255, 255, 0);
+  transition: padding .25s ease, background-color .25s ease, box-shadow .25s ease;
 }
+/* once the page scrolls, the bar gets a frosted white background */
+.site-header.is-scrolled {
+  padding-block: 12px;
+  background-color: rgba(255, 255, 255, 0.97);
+  box-shadow: 0 1px 0 rgba(17, 17, 17, 0.06), 0 8px 24px rgba(17, 17, 17, 0.06);
+}
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .site-header.is-scrolled {
+    background-color: rgba(255, 255, 255, 0.8);
+    -webkit-backdrop-filter: saturate(180%) blur(14px);
+    backdrop-filter: saturate(180%) blur(14px);
+  }
+}
+.no-js .site-header { background-color: rgba(255, 255, 255, 0.95); }
+.site-header.is-scrolled .btn-dark { -webkit-filter: none; filter: none; }
 .header-inner {
   display: flex;
   align-items: center;
@@ -287,7 +306,8 @@ button { font: inherit; color: inherit; }
 .menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
 
 @media (max-width: 1099px) {
-  .site-header { top: 16px; }
+  .site-header { padding-block: 16px; }
+  .site-header.is-scrolled { padding-block: 10px; }
   .menu-toggle { display: block; }
   .site-nav {
     position: absolute;

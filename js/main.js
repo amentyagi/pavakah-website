@@ -6,6 +6,17 @@
   docEl.classList.remove("no-js");
   docEl.classList.add("js");
 
+  /* ---------- Sticky header: add background after scrolling ---------- */
+  var header = document.querySelector(".site-header");
+  if (header) {
+    var onScroll = function () {
+      var y = window.pageYOffset || docEl.scrollTop;
+      header.classList.toggle("is-scrolled", y > 8);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
+
   /* ---------- Mobile menu ---------- */
   var toggle = document.querySelector(".menu-toggle");
   var nav = document.getElementById("site-nav");
