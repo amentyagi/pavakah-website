@@ -940,8 +940,22 @@ button { font: inherit; color: inherit; }
   .app-card-close:hover { background: #fff; color: var(--c-purple); transform: rotate(90deg); }
 }
 
+/* tablet & mobile: cards stack vertically instead of scrolling sideways */
+@media (max-width: 1099px) {
+  .card-rail {
+    flex-direction: column;
+    gap: 20px;
+    margin-right: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+  .app-card { flex: 0 0 auto; width: 100%; max-width: 640px; }
+  .app-card-media { height: clamp(180px, 46vw, 300px); }
+}
+
 @media (max-width: 520px) {
-  .app-card { flex-basis: 82%; }
   .app-card-title { font-size: 22px; }
   .app-card-desc { font-size: 17px; }
   .app-card-back-title { font-size: 22px; }
