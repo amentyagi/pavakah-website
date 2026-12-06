@@ -5,6 +5,8 @@
   var docEl = document.documentElement;
   docEl.classList.remove("no-js");
   docEl.classList.add("js");
+  // apply the hidden "before" states of reveal animations instantly, not as a fade-out
+  docEl.classList.add("motion-prep");
 
   /* ---------- Sticky header: add background after scrolling ---------- */
   var header = document.querySelector(".site-header");
@@ -24,7 +26,7 @@
       ".hero .eyebrow", ".hero-title", ".hero-lead", ".hero-actions", ".hero-points li",
       "main .section .eyebrow", "main .section .display", "main .section .lead",
       ".intro-row > .btn", ".cta-content .btn-row",
-      ".layers", ".feature", ".beyond-points li", ".beyond-figure",
+      ".feature", ".beyond-points li", ".beyond-figure",
       ".app-card", ".baem-model", ".baem-side > .panel",
       ".footer-inner"
     ];
@@ -46,6 +48,40 @@
 
     revealEls.forEach(function (el) { revealIO.observe(el); });
   }
+
+  /* ---------- Technology stack: assemble layers 1 → 5 ---------- */
+  var stack = document.querySelector(".layers");
+  var stackMedia = stack && stack.querySelector(".layers-media");
+  var stackPic = stackMedia && stackMedia.querySelector("picture");
+  var canClip = !!(window.CSS && CSS.supports &&
+    (CSS.supports("clip-path", "polygon(0 0, 1px 0, 0 1px)") ||
+     CSS.supports("-webkit-clip-path", "polygon(0 0, 1px 0, 0 1px)")));
+  if (stackPic && canClip && "IntersectionObserver" in window && !reduceMotion) {
+    for (var n = 1; n <= 5; n++) {
+      var slice = document.createElement("div");
+      slice.className = "layer-slice layer-slice--" + n;
+      slice.setAttribute("aria-hidden", "true");
+      slice.style.setProperty("--i", n - 1);
+      var copy = stackPic.cloneNode(true);
+      var copyImg = copy.querySelector("img");
+      if (copyImg) { copyImg.alt = ""; copyImg.removeAttribute("loading"); }
+      slice.appendChild(copy);
+      stackMedia.appendChild(slice);
+    }
+    stack.classList.add("has-stack");
+
+    var stackIO = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) return;
+      stackIO.disconnect();
+      stack.classList.add("is-in");
+      // once the last layer lands, hand back to the single original image (no seams)
+      setTimeout(function () { stack.classList.add("is-stacked"); }, 4 * 260 + 1150);
+    }, { rootMargin: "0px 0px -10% 0px", threshold: 0.3 });
+    stackIO.observe(stackMedia);
+  }
+
+  void docEl.offsetWidth; // flush styles with transitions off
+  docEl.classList.remove("motion-prep");
 
   /* ---------- Mobile menu ---------- */
   var toggle = document.querySelector(".menu-toggle");

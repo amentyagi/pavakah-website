@@ -1210,3 +1210,86 @@ button { font: inherit; color: inherit; }
   /* buttons keep their own hover timing once revealed */
   .js .btn.reveal.is-in { transition: color .35s ease, border-color .35s ease, transform .35s cubic-bezier(.22, 1, .36, 1), box-shadow .35s ease, background-color .35s ease, opacity .9s cubic-bezier(.22, 1, .36, 1) var(--rd, 0ms), translate .9s cubic-bezier(.22, 1, .36, 1) var(--rd, 0ms); }
 }
+
+/* ==========================================================================
+   Technology stack: layers assemble 1 → 5, labels follow in step
+   (JS adds .has-stack only when clip-path + IntersectionObserver are available
+   and reduced motion is off; otherwise the static image and labels show.)
+   ========================================================================== */
+.layer-slice {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  -webkit-clip-path: var(--clip);
+  clip-path: var(--clip);
+}
+.layer-slice picture { display: block; }
+.layer-slice--1 { z-index: 5; --clip: polygon(0% 0%, 100% 0%, 100% 11.36%, 35.42% 41.11%, 0% 26.77%); }
+.layer-slice--2 { z-index: 4; --clip: polygon(0% 26.77%, 35.42% 41.11%, 100% 11.36%, 100% 22.13%, 36.8% 54.56%, 0% 38.3%); }
+.layer-slice--3 { z-index: 3; --clip: polygon(0% 38.3%, 36.8% 54.56%, 100% 22.13%, 100% 33.38%, 35.96% 65.97%, 0% 48.79%); }
+.layer-slice--4 { z-index: 2; --clip: polygon(0% 48.79%, 35.96% 65.97%, 100% 33.38%, 100% 41.8%, 36.17% 77.44%, 0% 57.69%); }
+.layer-slice--5 { z-index: 1; --clip: polygon(0% 57.69%, 36.17% 77.44%, 100% 41.8%, 100% 100%, 0% 100%); }
+
+.has-stack .layers-media > picture { opacity: 0; }
+.has-stack.is-stacked .layers-media > picture { opacity: 1; }
+.has-stack.is-stacked .layer-slice { visibility: hidden; }
+
+.has-stack .layer-slice {
+  opacity: 0;
+  -webkit-transform: translate3d(0, 64px, 0);
+  transform: translate3d(0, 64px, 0);
+  transition: opacity .7s ease, -webkit-transform 1.1s cubic-bezier(.22, 1, .36, 1);
+  transition: opacity .7s ease, transform 1.1s cubic-bezier(.22, 1, .36, 1);
+  transition-delay: calc(var(--i, 0) * 260ms);
+}
+.has-stack.is-in .layer-slice { opacity: 1; -webkit-transform: none; transform: none; }
+
+/* labels: slide in from their side, numbered order 1 → 5 */
+.has-stack .layer-tag,
+.has-stack .layer-name,
+.has-stack .layer-desc {
+  opacity: 0;
+  translate: -22px 0;
+  transition: opacity .7s ease, translate .9s cubic-bezier(.22, 1, .36, 1);
+  transition-delay: calc((var(--order) - 1) * 260ms + 120ms);
+}
+.has-stack .layer-name { transition-delay: calc((var(--order) - 1) * 260ms + 180ms); }
+.has-stack .layer-desc { transition-delay: calc((var(--order) - 1) * 260ms + 240ms); }
+.has-stack .layer-list--right .layer-tag,
+.has-stack .layer-list--right .layer-name,
+.has-stack .layer-list--right .layer-desc { translate: 22px 0; }
+
+.has-stack .layer-rule img {
+  -webkit-transform: scaleX(0);
+  transform: scaleX(0);
+  -webkit-transform-origin: right center;
+  transform-origin: right center;
+  transition: -webkit-transform .8s cubic-bezier(.65, 0, .35, 1);
+  transition: transform .8s cubic-bezier(.65, 0, .35, 1);
+  transition-delay: calc((var(--order) - 1) * 260ms + 200ms);
+}
+.has-stack .layer-list--right .layer-rule img { -webkit-transform-origin: left center; transform-origin: left center; }
+
+.has-stack .layer-badge {
+  opacity: 0;
+  scale: .4;
+  transition: opacity .4s ease, scale .6s cubic-bezier(.34, 1.56, .64, 1);
+  transition-delay: calc((var(--order) - 1) * 260ms + 380ms);
+}
+
+.has-stack.is-in .layer-tag,
+.has-stack.is-in .layer-name,
+.has-stack.is-in .layer-desc { opacity: 1; translate: 0 0; }
+.has-stack.is-in .layer-rule img { -webkit-transform: none; transform: none; }
+.has-stack.is-in .layer-badge { opacity: 1; scale: 1; }
+
+/* stacked (tablet/phone) layout: labels rise instead of sliding sideways */
+@media (max-width: 1199px) {
+  .has-stack .layer-tag,
+  .has-stack .layer-name,
+  .has-stack .layer-desc,
+  .has-stack .layer-list--right .layer-tag,
+  .has-stack .layer-list--right .layer-name,
+  .has-stack .layer-list--right .layer-desc { translate: 0 14px; }
+}
+.motion-prep *, .motion-prep *::before, .motion-prep *::after { transition: none !important; }
