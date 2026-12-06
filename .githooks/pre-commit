@@ -1,0 +1,7 @@
+#!/bin/sh
+# Stamp CSS/JS links in index.html with a content hash so browsers
+# always fetch the latest files after a deploy (GitHub Pages caches for 10 min).
+c=$(shasum css/styles.css | cut -c1-8)
+j=$(shasum js/main.js | cut -c1-8)
+sed -i.bak -E "s#href=\"css/styles\.css[^\"]*\"#href=\"css/styles.css?v=$c\"#; s#src=\"js/main\.js[^\"]*\"#src=\"js/main.js?v=$j\"#" index.html && rm -f index.html.bak
+git add index.html
