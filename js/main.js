@@ -27,8 +27,7 @@
       "main .section .eyebrow", "main .section .display", "main .section .lead",
       ".intro-row > .btn", ".cta-content .btn-row",
       ".feature", ".beyond-points li", ".beyond-figure",
-      ".app-card", ".baem-model", ".baem-side > .panel",
-      ".footer-inner"
+      ".app-card", ".baem-model", ".baem-side > .panel"
     ];
     var revealEls = Array.prototype.slice.call(document.querySelectorAll(revealSelectors.join(",")));
     revealEls.forEach(function (el) { el.classList.add("reveal"); });

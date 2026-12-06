@@ -319,7 +319,7 @@ button { font: inherit; color: inherit; }
 }
 
 .brand { display: inline-flex; align-items: center; gap: 6px; flex: none; }
-.brand img { width: 22.5px; height: 30px; }
+.brand img { width: 43.87px; height: 30px; }
 .brand-name {
   font-size: 24px;
   font-weight: 500;
@@ -333,6 +333,12 @@ button { font: inherit; color: inherit; }
 .site-nav { display: flex; align-items: center; gap: 24px; flex: 1 1 auto; justify-content: space-between; margin-left: clamp(24px, 10vw, 148px); }
 
 .nav-links { display: flex; align-items: center; gap: 36px; }
+/* desktop: links centred in the bar, as in Figma */
+@media (min-width: 1100px) {
+  .header-inner { position: relative; }
+  .site-nav { justify-content: flex-end; }
+  .site-nav .nav-links { position: absolute; left: 50%; top: 50%; -webkit-transform: translate(-50%, -50%); transform: translate(-50%, -50%); }
+}
 .nav-links a {
   position: relative;
   font-size: 15px;
@@ -1102,13 +1108,6 @@ button { font: inherit; color: inherit; }
 }
 .footer-social img { width: 30px; height: 30px; transition: opacity .2s ease; }
 .footer-social:hover img { opacity: .7; }
-.nav-links--footer a { color: var(--c-ink); }
-
-@media (max-width: 899px) {
-  .footer-inner { flex-direction: column; gap: 28px; }
-  .footer-inner nav { order: -1; }
-  .nav-links--footer { flex-wrap: wrap; justify-content: center; gap: 16px 28px; }
-}
 
 /* ==========================================================================
    Beyond electricity — motion layer
