@@ -817,9 +817,46 @@ button { font: inherit; color: inherit; }
 .app-card {
   flex: 0 0 320px;
   display: flex;
-  flex-direction: column;
   scroll-snap-align: start;
+  -webkit-perspective: 1400px;
+  perspective: 1400px;
 }
+/* both faces share one grid cell, so the card is as tall as its taller face */
+.app-card-inner {
+  position: relative;
+  display: grid;
+  width: 100%;
+  -webkit-transform-style: preserve-3d;
+  transform-style: preserve-3d;
+  transition: -webkit-transform .8s cubic-bezier(.34, 1.36, .64, 1);
+  transition: transform .8s cubic-bezier(.34, 1.36, .64, 1);
+}
+.app-card-face {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-radius: 24px 24px 20px 20px;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.app-card-back {
+  position: relative;
+  padding: 24px 20px 22px;
+  background: radial-gradient(120% 90% at 100% 0%, #7a55ff 0%, var(--c-purple) 45%, #4a22e0 100%);
+  color: #fff;
+  border-radius: 24px;
+  -webkit-transform: rotateY(180deg);
+  transform: rotateY(180deg);
+  box-shadow: 0 18px 40px rgba(100, 56, 255, .25);
+}
+.app-card.is-flipped .app-card-inner { -webkit-transform: rotateY(180deg); transform: rotateY(180deg); }
+
+/* the "pop": the card swells a little mid-flip, then settles */
+.app-card.is-popping { -webkit-animation: cardPop .8s cubic-bezier(.22, 1, .36, 1); animation: cardPop .8s cubic-bezier(.22, 1, .36, 1); }
+@-webkit-keyframes cardPop { 0% { scale: 1; } 40% { scale: 1.06; } 100% { scale: 1; } }
+@keyframes cardPop { 0% { scale: 1; } 40% { scale: 1.06; } 100% { scale: 1; } }
+
 .app-card-media {
   height: 165px;
   border-radius: 24px 24px 0 0;
@@ -844,14 +881,22 @@ button { font: inherit; color: inherit; }
   display: flex;
   align-items: center;
   justify-content: space-between;
+  width: 100%;
   margin-top: 12px;
-  padding-top: 12px;
+  padding: 12px 0 0;
+  border: 0;
   border-top: 1px solid #dcdcdc;
+  background: none;
+  font: inherit;
   font-size: 18px;
   font-weight: 500;
   line-height: 1.4;
+  text-align: left;
   color: var(--c-ink);
+  cursor: pointer;
+  transition: color .3s ease;
 }
+.app-card-link:focus-visible { outline: 2px solid var(--c-purple); outline-offset: 4px; border-radius: 4px; }
 .app-card-link img { width: 32px; height: 32px; }
 .app-card-link span { position: relative; }
 .app-card-link span::after {
@@ -864,19 +909,43 @@ button { font: inherit; color: inherit; }
   transform-origin: right;
   transition: transform .45s cubic-bezier(.22, 1, .36, 1);
 }
-.app-card-link { transition: color .3s ease; }
+
+.app-card-back-title { font-size: 24px; font-weight: 600; line-height: 1.2; padding-right: 44px; }
+.app-card-back-text { margin-top: 12px; font-size: 16px; line-height: 1.55; color: rgba(255, 255, 255, .92); }
+.app-card-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, .45);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .12);
+  color: #fff;
+  cursor: pointer;
+  transition: background-color .3s ease, color .3s ease, transform .45s cubic-bezier(.34, 1.56, .64, 1);
+}
+.app-card-close:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
 @media (hover: hover) and (pointer: fine) {
-  .app-card:hover .app-card-link { color: var(--c-purple); }
-  .app-card:hover .app-card-link span::after { transform: scaleX(1); transform-origin: left; }
-  .app-card:hover .app-card-link img { animation: btnArrow .6s cubic-bezier(.22, 1, .36, 1); }
+  .app-card-link:hover, .app-card-link:focus-visible { color: var(--c-purple); }
+  .app-card-link:hover span::after { transform: scaleX(1); transform-origin: left; }
+  .app-card-link:hover img { animation: btnArrow .6s cubic-bezier(.22, 1, .36, 1); }
   .app-card { transition: transform .45s cubic-bezier(.22, 1, .36, 1); }
-  .app-card:hover { transform: translateY(-4px); }
+  .app-card:not(.is-flipped):hover { transform: translateY(-4px); }
+  .app-card-close:hover { background: #fff; color: var(--c-purple); transform: rotate(90deg); }
 }
 
 @media (max-width: 520px) {
   .app-card { flex-basis: 82%; }
   .app-card-title { font-size: 22px; }
   .app-card-desc { font-size: 17px; }
+  .app-card-back-title { font-size: 22px; }
+  .app-card-back-text { font-size: 15px; }
 }
 
 /* ==========================================================================

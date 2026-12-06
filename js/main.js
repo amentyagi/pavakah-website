@@ -82,6 +82,44 @@
   void docEl.offsetWidth; // flush styles with transitions off
   docEl.classList.remove("motion-prep");
 
+  /* ---------- Application cards: pop-flip to reveal more detail ---------- */
+  var appCards = Array.prototype.slice.call(document.querySelectorAll(".app-card"));
+  appCards.forEach(function (card) {
+    var front = card.querySelector(".app-card-front");
+    var back = card.querySelector(".app-card-back");
+    var openBtn = card.querySelector(".app-card-link");
+    var closeBtn = card.querySelector(".app-card-close");
+    if (!front || !back || !openBtn || !closeBtn) return;
+
+    function setFlipped(flipped, moveFocus) {
+      card.classList.toggle("is-flipped", flipped);
+      openBtn.setAttribute("aria-expanded", flipped ? "true" : "false");
+      back.inert = !flipped;
+      front.inert = flipped;
+      back.setAttribute("aria-hidden", flipped ? "false" : "true");
+      front.setAttribute("aria-hidden", flipped ? "true" : "false");
+      if (!reduceMotion) {
+        card.classList.remove("is-popping");
+        void card.offsetWidth; // restart the pop
+        card.classList.add("is-popping");
+      }
+      if (moveFocus) {
+        (flipped ? closeBtn : openBtn).focus({ preventScroll: true });
+      }
+    }
+    card.addEventListener("animationend", function (e) {
+      if (e.target === card) card.classList.remove("is-popping");
+    });
+
+    back.inert = true;
+    back.setAttribute("aria-hidden", "true");
+    openBtn.addEventListener("click", function () { setFlipped(true, true); });
+    closeBtn.addEventListener("click", function () { setFlipped(false, true); });
+    card.addEventListener("keydown", function (e) {
+      if ((e.key === "Escape" || e.key === "Esc") && card.classList.contains("is-flipped")) setFlipped(false, true);
+    });
+  });
+
   /* ---------- Mobile menu ---------- */
   var toggle = document.querySelector(".menu-toggle");
   var nav = document.getElementById("site-nav");
