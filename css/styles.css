@@ -1011,3 +1011,94 @@ button { font: inherit; color: inherit; }
   .footer-inner nav { order: -1; }
   .nav-links--footer { flex-wrap: wrap; justify-content: center; gap: 16px 28px; }
 }
+
+/* ==========================================================================
+   Beyond electricity — motion layer
+   ========================================================================== */
+.bd-fx { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+
+/* sun: slow breathing glow */
+.fx-sun {
+  transform-box: fill-box;
+  transform-origin: center;
+  mix-blend-mode: screen;
+  animation: fxSun 3.2s ease-in-out infinite alternate;
+}
+@keyframes fxSun {
+  from { transform: scale(.82); opacity: .55; }
+  to   { transform: scale(1.18); opacity: 1; }
+}
+
+/* sunlight: bands of light travelling from the sun to the panel */
+.fx-band {
+  mix-blend-mode: screen;
+  animation: fxBand 2.6s linear infinite;
+}
+.fx-band--2 { animation-delay: -1.3s; }
+@keyframes fxBand {
+  from { transform: translateX(0); opacity: 0; }
+  15%  { opacity: 1; }
+  85%  { opacity: 1; }
+  to   { transform: translateX(150px); opacity: 0; }
+}
+
+/* UV / IR: a bright pulse runs in, hits the panel and bounces back out */
+.fx-ray {
+  fill: none;
+  stroke: #ffb3b3;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 22 182;
+  animation: fxRay 1.8s cubic-bezier(.45, 0, .55, 1) infinite;
+}
+@keyframes fxRay {
+  from { stroke-dashoffset: 204; }
+  to   { stroke-dashoffset: -22; }
+}
+
+/* electricity: pulses flowing along the wire into the building */
+.fx-wire {
+  fill: none;
+  stroke: #ffe39a;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 8 18;
+  animation: fxWire 1s linear infinite;
+}
+@keyframes fxWire {
+  from { stroke-dashoffset: 26; }
+  to   { stroke-dashoffset: 0; }
+}
+.fx-bolt {
+  fill: none;
+  stroke: #ffd36b;
+  stroke-width: 2;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fxBolt 1.6s ease-out infinite;
+}
+@keyframes fxBolt {
+  from { transform: scale(1); opacity: .85; }
+  to   { transform: scale(1.9); opacity: 0; }
+}
+
+/* cool air: the three HVAC arrows drift downward one after another */
+.bd-air {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  animation: fxAir 1.5s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+@keyframes fxAir {
+  0%   { transform: translateY(-5px); opacity: .25; }
+  35%  { opacity: 1; }
+  100% { transform: translateY(5px); opacity: .25; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bd-fx { display: none; }
+  .bd-air { transform: none; opacity: 1; }
+}

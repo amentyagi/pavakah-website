@@ -20,7 +20,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="preload" as="image" href="assets/img/hero.webp" type="image/webp">
-  <link rel="stylesheet" href="css/styles.css?v=b08f4a01">
+  <link rel="stylesheet" href="css/styles.css?v=1566be3a">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -254,13 +254,51 @@
             <img class="bd-el bd-rot" style="--cx:406.87px;--cy:126.89px;--r:158.61deg" src="assets/diagram-beyond/line19.svg" width="134" height="16" alt="">
             <span class="bd-tri" style="left:459.34px;top:100.34px;--r:71.29deg"><img style="left:-3.33px;top:-4px" src="assets/diagram-beyond/poly2.svg" width="16.6603" height="15.5" alt=""></span>
 
-            <!-- heat arrows inside the building -->
-            <img class="bd-el bd-rot" style="--cx:475.94px;--cy:282.94px;--r:-96.39deg" src="assets/diagram-beyond/line20.svg" width="34" height="16" alt="">
-            <img class="bd-el bd-rot" style="--cx:486.94px;--cy:282.94px;--r:-96.39deg" src="assets/diagram-beyond/line20.svg" width="34" height="16" alt="">
-            <img class="bd-el bd-rot" style="--cx:497.94px;--cy:282.94px;--r:-96.39deg" src="assets/diagram-beyond/line20.svg" width="34" height="16" alt="">
-            <span class="bd-tri" style="left:471.31px;top:289.34px;--r:176.29deg"><img style="left:-3.33px;top:-4px" src="assets/diagram-beyond/poly3.svg" width="16.6603" height="15.5" alt=""></span>
-            <span class="bd-tri" style="left:482.31px;top:289.34px;--r:176.29deg"><img style="left:-3.33px;top:-4px" src="assets/diagram-beyond/poly3.svg" width="16.6603" height="15.5" alt=""></span>
-            <span class="bd-tri" style="left:493.31px;top:289.34px;--r:176.29deg"><img style="left:-3.33px;top:-4px" src="assets/diagram-beyond/poly3.svg" width="16.6603" height="15.5" alt=""></span>
+            <!-- motion layer: sun glow, light beam, UV/IR pulse, power flow -->
+            <svg class="bd-fx" viewBox="0 0 580 470" width="580" height="470" aria-hidden="true" focusable="false">
+              <defs>
+                <radialGradient id="fxSunGlow">
+                  <stop offset="0" stop-color="#ffd36b" stop-opacity=".9"/>
+                  <stop offset=".55" stop-color="#ffb43b" stop-opacity=".35"/>
+                  <stop offset="1" stop-color="#ffb43b" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="fxBand" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#fff6dc" stop-opacity="0"/>
+                  <stop offset=".5" stop-color="#fff6dc" stop-opacity=".75"/>
+                  <stop offset="1" stop-color="#fff6dc" stop-opacity="0"/>
+                </linearGradient>
+                <clipPath id="fxBeamClip">
+                  <polygon points="166,108 185,110.7 271.4,154 231.5,222.2 173.3,129"/>
+                </clipPath>
+                <filter id="fxGlow" x="-50%" y="-50%" width="200%" height="200%">
+                  <feGaussianBlur stdDeviation="2.2" result="b"/>
+                  <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+              </defs>
+
+              <!-- sun -->
+              <circle class="fx-sun" cx="166" cy="108" r="34" fill="url(#fxSunGlow)"/>
+
+              <!-- sunlight travelling to the panel -->
+              <g clip-path="url(#fxBeamClip)">
+                <g transform="translate(166 108) rotate(43.3)">
+                  <rect class="fx-band" x="-46" y="-120" width="46" height="240" fill="url(#fxBand)"/>
+                  <rect class="fx-band fx-band--2" x="-46" y="-120" width="46" height="240" fill="url(#fxBand)"/>
+                </g>
+              </g>
+
+              <!-- UV / IR: comes in, bounces off the panel -->
+              <path class="fx-ray" d="M411 85.7 L351.8 148.2 L461.8 105.4" filter="url(#fxGlow)"/>
+
+              <!-- electricity along the wire -->
+              <path class="fx-wire" d="M301.3 307 V335.2 H427.7" filter="url(#fxGlow)"/>
+              <circle class="fx-bolt" cx="366.1" cy="334.6" r="13"/>
+            </svg>
+
+            <!-- cool air from the HVAC unit -->
+            <div class="bd-air" style="--d:0s"><img class="bd-el bd-rot" style="--cx:475.94px;--cy:282.94px;--r:-96.39deg" src="assets/diagram-beyond/line20.svg" width="34" height="16" alt=""><span class="bd-tri" style="left:471.31px;top:289.34px;--r:176.29deg"><img style="left:-3.33px;top:-4px" src="assets/diagram-beyond/poly3.svg" width="16.6603" height="15.5" alt=""></span></div>
+            <div class="bd-air" style="--d:.35s"><img class="bd-el bd-rot" style="--cx:486.94px;--cy:282.94px;--r:-96.39deg" src="assets/diagram-beyond/line20.svg" width="34" height="16" alt=""><span class="bd-tri" style="left:482.31px;top:289.34px;--r:176.29deg"><img style="left:-3.33px;top:-4px" src="assets/diagram-beyond/poly3.svg" width="16.6603" height="15.5" alt=""></span></div>
+            <div class="bd-air" style="--d:.7s"><img class="bd-el bd-rot" style="--cx:497.94px;--cy:282.94px;--r:-96.39deg" src="assets/diagram-beyond/line20.svg" width="34" height="16" alt=""><span class="bd-tri" style="left:493.31px;top:289.34px;--r:176.29deg"><img style="left:-3.33px;top:-4px" src="assets/diagram-beyond/poly3.svg" width="16.6603" height="15.5" alt=""></span></div>
 
             <img class="bd-el" style="left:475px;top:318px" src="assets/icons/leaf.svg" width="24" height="24" alt="">
 
